@@ -1,0 +1,56 @@
+@page "/schedule"
+@inject SchedulerService SchedulerService
+@inject DataService DataService
+
+<h1>Generación de Horario</h1>
+
+<p>Este módulo genera el horario automáticamente.  A continuación se
+    muestra una tabla con la asignación de materias a profesores, salones,
+    días y horas.  Cada vez que actualices la lista de entidades (como
+    profesores, materias o salones) puedes regresar aquí y regenerar
+    el horario.</p>
+
+<button class="btn btn-success" @onclick="GenerarHorario">Generar horario</button>
+
+@if (horarios.Any())
+{
+    <div class="table-responsive mt-3">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Materia</th>
+                    <th>Profesor</th>
+                    <th>Salón</th>
+                    <th>Día</th>
+                    <th>Hora inicio</th>
+                    <th>Hora fin</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var horario in horarios)
+                {
+                    var materia = DataService.GetMaterias().FirstOrDefault(m => m.Id == horario.MateriaId);
+                    var profesor = DataService.GetProfesores().FirstOrDefault(p => p.Id == horario.ProfesorId);
+                    var salon = DataService.GetSalones().FirstOrDefault(s => s.Id == horario.SalonId);
+                    <tr>
+                        <td>@materia?.Nombre</td>
+                        <td>@profesor?.Nombre @profesor?.Apellido</td>
+                        <td>@salon?.Nombre</td>
+                        <td>@horario.Dia</td>
+                        <td>@horario.HoraInicio</td>
+                        <td>@horario.HoraFin</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    private List<Horario> horarios = new();
+
+    private void GenerarHorario()
+    {
+        horarios = SchedulerService.GenerateSchedule();
+    }
+}

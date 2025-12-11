@@ -1,0 +1,30 @@
+@page "/"
+@namespace UniversitySchedulerApp.Pages
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>University Scheduler App</title>
+    <base href="~" />
+    <!--
+        The application uses a custom stylesheet to provide a cohesive look
+        and feel without relying on external CSS frameworks.  If you wish
+        to incorporate a different CSS library or restore Bootstrap,
+        include the appropriate link tags here.  The custom styles must
+        come after any framework styles in order to override them.
+    -->
+    <link href="css/site.css" rel="stylesheet" />
+</head>
+<body>
+    <app>
+        <component type="typeof(App)" render-mode="ServerPrerendered" />
+    </app>
+    <script src="_framework/blazor.server.js"></script>
+</body>
+</html>

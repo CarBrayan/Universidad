@@ -1,0 +1,78 @@
+@page "/profesores"
+@inject DataService DataService
+
+<h1>Profesores</h1>
+
+<!--
+    The form for adding new professors is wrapped in a card to provide
+    visual separation from the list.  Data annotations are validated
+    automatically by the built‑in Blazor components.
+-->
+<div class="card mb-4">
+    <div class="card-body">
+        <EditForm Model="nuevoProfesor" OnValidSubmit="AgregarProfesor">
+            <DataAnnotationsValidator />
+            <div class="mb-3">
+                <label class="form-label">Documento</label>
+                <InputText class="form-control" @bind-Value="nuevoProfesor.Documento" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Nombre</label>
+                <InputText class="form-control" @bind-Value="nuevoProfesor.Nombre" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Apellido</label>
+                <InputText class="form-control" @bind-Value="nuevoProfesor.Apellido" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Asignatura</label>
+                <InputText class="form-control" @bind-Value="nuevoProfesor.Asignatura" />
+            </div>
+            <button type="submit" class="btn btn-primary">Agregar profesor</button>
+        </EditForm>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Documento</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Asignatura</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var profesor in DataService.GetProfesores())
+            {
+                <tr>
+                    <td>@profesor.Id</td>
+                    <td>@profesor.Documento</td>
+                    <td>@profesor.Nombre</td>
+                    <td>@profesor.Apellido</td>
+                    <td>@profesor.Asignatura</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    private Profesor nuevoProfesor = new();
+
+    private void AgregarProfesor()
+    {
+        // Clone the object to avoid binding issues when clearing the form
+        var profesor = new Profesor
+        {
+            Documento = nuevoProfesor.Documento,
+            Nombre = nuevoProfesor.Nombre,
+            Apellido = nuevoProfesor.Apellido,
+            Asignatura = nuevoProfesor.Asignatura
+        };
+        DataService.AddProfesor(profesor);
+        nuevoProfesor = new();
+    }
+}

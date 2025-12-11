@@ -1,0 +1,66 @@
+@page "/estudiantes"
+@inject DataService DataService
+
+<h1>Estudiantes</h1>
+
+<!-- Form wrapped inside a card for better aesthetics -->
+<div class="card mb-4">
+    <div class="card-body">
+        <EditForm Model="nuevoEstudiante" OnValidSubmit="AgregarEstudiante">
+            <DataAnnotationsValidator />
+            <div class="mb-3">
+                <label class="form-label">Nombre</label>
+                <InputText class="form-control" @bind-Value="nuevoEstudiante.Nombre" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Apellido</label>
+                <InputText class="form-control" @bind-Value="nuevoEstudiante.Apellido" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Carrera</label>
+                <InputText class="form-control" @bind-Value="nuevoEstudiante.Carrera" />
+            </div>
+            <button type="submit" class="btn btn-primary">Agregar estudiante</button>
+        </EditForm>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Carrera</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var estudiante in DataService.GetEstudiantes())
+            {
+                <tr>
+                    <td>@estudiante.Id</td>
+                    <td>@estudiante.Nombre</td>
+                    <td>@estudiante.Apellido</td>
+                    <td>@estudiante.Carrera</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    private Estudiante nuevoEstudiante = new();
+
+    private void AgregarEstudiante()
+    {
+        var estudiante = new Estudiante
+        {
+            Nombre = nuevoEstudiante.Nombre,
+            Apellido = nuevoEstudiante.Apellido,
+            Carrera = nuevoEstudiante.Carrera
+        };
+        DataService.AddEstudiante(estudiante);
+        nuevoEstudiante = new();
+    }
+}

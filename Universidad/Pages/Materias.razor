@@ -1,0 +1,59 @@
+@page "/materias"
+@inject DataService DataService
+
+<h1>Materias</h1>
+
+<!-- Form card for adding new subjects -->
+<div class="card mb-4">
+    <div class="card-body">
+        <EditForm Model="nuevaMateria" OnValidSubmit="AgregarMateria">
+            <DataAnnotationsValidator />
+            <div class="mb-3">
+                <label class="form-label">Nombre</label>
+                <InputText class="form-control" @bind-Value="nuevaMateria.Nombre" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Créditos</label>
+                <InputNumber class="form-control" @bind-Value="nuevaMateria.Creditos" />
+            </div>
+            <button type="submit" class="btn btn-primary">Agregar materia</button>
+        </EditForm>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Créditos</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var materia in DataService.GetMaterias())
+            {
+                <tr>
+                    <td>@materia.Id</td>
+                    <td>@materia.Nombre</td>
+                    <td>@materia.Creditos</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    private Materia nuevaMateria = new() { Creditos = 0 };
+
+    private void AgregarMateria()
+    {
+        var materia = new Materia
+        {
+            Nombre = nuevaMateria.Nombre,
+            Creditos = nuevaMateria.Creditos
+        };
+        DataService.AddMateria(materia);
+        nuevaMateria = new();
+    }
+}

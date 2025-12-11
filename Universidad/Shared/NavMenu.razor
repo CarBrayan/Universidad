@@ -1,0 +1,19 @@
+<nav class="nav flex-column">
+    <h3 class="ms-3">University Scheduler</h3>
+    <!--
+        Use the NavLink component to automatically apply the "active" CSS
+        class when the current route matches the link.  The ActiveClass
+        property must correspond to the styling defined in site.css.
+    -->
+    <NavLink class="nav-link" href="/" Match="NavLinkMatch.All" ActiveClass="active">Inicio</NavLink>
+    <NavLink class="nav-link" href="/profesores" ActiveClass="active">Profesores</NavLink>
+    <NavLink class="nav-link" href="/estudiantes" ActiveClass="active">Estudiantes</NavLink>
+    <NavLink class="nav-link" href="/materias" ActiveClass="active">Materias</NavLink>
+    <NavLink class="nav-link" href="/salones" ActiveClass="active">Salones</NavLink>
+    <NavLink class="nav-link" href="/horarios" ActiveClass="active">Horarios</NavLink>
+    <NavLink class="nav-link" href="/schedule" ActiveClass="active">Generar Horario</NavLink>
+</nav>
+
+@code {
+    // The navigation menu defines the links that appear in the sidebar.
+}

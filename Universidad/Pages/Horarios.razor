@@ -1,0 +1,56 @@
+@page "/horarios"
+@inject SchedulerService SchedulerService
+@inject DataService DataService
+
+<h1>Horarios</h1>
+
+<p>Haz clic en el botón a continuación para generar un horario basado en las
+    materias, profesores y salones existentes.  El algoritmo asigna cada
+    materia a un profesor (buscando coincidencia por asignatura), un salón
+    y un intervalo de tiempo.  Este ejemplo es determinista pero se puede
+    sustituir por una llamada a una IA como Gemini para optimizar.</p>
+
+<button class="btn btn-success" @onclick="Generar">Generar horario</button>
+
+@if (horarios is not null && horarios.Any())
+{
+    <div class="table-responsive mt-3">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Materia</th>
+                    <th>Profesor</th>
+                    <th>Salón</th>
+                    <th>Día</th>
+                    <th>Hora inicio</th>
+                    <th>Hora fin</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var horario in horarios)
+                {
+                    var materia = DataService.GetMaterias().FirstOrDefault(m => m.Id == horario.MateriaId);
+                    var profesor = DataService.GetProfesores().FirstOrDefault(p => p.Id == horario.ProfesorId);
+                    var salon = DataService.GetSalones().FirstOrDefault(s => s.Id == horario.SalonId);
+                    <tr>
+                        <td>@materia?.Nombre</td>
+                        <td>@profesor?.Nombre @profesor?.Apellido</td>
+                        <td>@salon?.Nombre</td>
+                        <td>@horario.Dia</td>
+                        <td>@horario.HoraInicio</td>
+                        <td>@horario.HoraFin</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    private List<Horario> horarios = new();
+
+    private void Generar()
+    {
+        horarios = SchedulerService.GenerateSchedule();
+    }
+}
